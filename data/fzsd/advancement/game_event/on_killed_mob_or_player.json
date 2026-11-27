@@ -1,0 +1,24 @@
+{
+    "parent": "fzsd:game_event",
+    "criteria": {
+        "on_killed_mob_or_player": {
+            "trigger": "minecraft:player_killed_entity",
+            "conditions": {
+                "player": "fzsd:is_real_player",
+                "entity": {
+                    "type": "minecraft:inverted",
+                    "term": {
+                        "type": "minecraft:entity_properties",
+                        "entity": "this",
+                        "predicate": {
+                            "minecraft:entity_type": "#fzsd:ignore_on_player_killed_entity"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "fzsd:game_event/advancement/on_killed_mob_or_player"
+    }
+}

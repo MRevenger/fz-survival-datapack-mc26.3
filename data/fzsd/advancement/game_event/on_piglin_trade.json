@@ -1,0 +1,24 @@
+{
+    "parent": "fzsd:game_event",
+    "criteria": {
+        "on_piglin_trade": {
+            "trigger": "minecraft:thrown_item_picked_up_by_entity",
+            "conditions": {
+                "player": "fzsd:is_real_player",
+                "entity": {
+                    "type": "minecraft:entity_properties",
+                    "entity": "this",
+                    "predicate": {
+                        "minecraft:entity_type": "minecraft:piglin",
+                        "flags": {
+                            "is_baby": false
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "fzsd:game_event/advancement/on_piglin_trade"
+    }
+}

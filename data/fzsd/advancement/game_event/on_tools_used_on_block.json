@@ -1,0 +1,50 @@
+{
+    "parent": "fzsd:game_event",
+    "criteria": {
+        "on_tools_exclude_axes_used_on_block": {
+            "trigger": "minecraft:item_used_on_block",
+            "conditions": {
+                "location": {
+                    "type": "minecraft:all_of",
+                    "terms": [
+                        "fzsd:is_real_player",
+                        {
+                            "type": "minecraft:any_of",
+                            "terms": [
+                                {
+                                    "type": "minecraft:match_tool",
+                                    "predicate": {
+                                        "items": "#fzsd:tools_exclude_axes"
+                                    }
+                                },
+                                {
+                                    "type": "minecraft:all_of",
+                                    "terms": [
+                                        {
+                                            "type": "minecraft:match_tool",
+                                            "predicate": {
+                                                "items": "#fzsd:tool/axes"
+                                            }
+                                        },
+                                        {
+                                            "type": "minecraft:location_check",
+                                            "predicate": {
+                                                "__comment": "斧子剥树皮会触发两次，所以用目标方块限定只触发一次",
+                                                "block": {
+                                                    "blocks": "#fzsd:stripped_blocks"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "fzsd:game_event/advancement/on_tools_used_on_block"
+    }
+}

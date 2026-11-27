@@ -1,0 +1,33 @@
+{
+    "parent": "fzsd:game_event/on_sneak",
+    "criteria": {
+        "on_unsneak": {
+            "trigger": "minecraft:tick",
+            "conditions": {
+                "player": {
+                    "type": "minecraft:all_of",
+                    "terms": [
+                        "fzsd:is_real_player",
+                        {
+                            "type": "minecraft:entity_properties",
+                            "entity": "this",
+                            "predicate": {
+                                "flags": {
+                                    "is_sneaking": false
+                                },
+                                "minecraft:type_specific/player": {
+                                    "advancements": {
+                                        "fzsd:game_event/on_sneak": true
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "fzsd:game_event/advancement/on_unsneak"
+    }
+}

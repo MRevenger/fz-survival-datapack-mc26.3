@@ -1,0 +1,25 @@
+{
+    "parent": "fzsd:game_event",
+    "criteria": {
+        "on_login": {
+            "trigger": "tick",
+            "conditions": {
+                "player": {
+                    "type": "minecraft:inverted",
+                    "term": {
+                        "type": "minecraft:entity_scores",
+                        "entity": "this",
+                        "scores": {
+                            "fzsd.event.leave_game": {
+                                "max": 0
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "fzsd:game_event/advancement/on_login"
+    }
+}

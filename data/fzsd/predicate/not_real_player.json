@@ -1,0 +1,7 @@
+{
+    "type": "minecraft:any_of",
+    "terms": [
+        "fzsd:is_fake_player",
+        "fzsd:is_shadow_player"
+    ]
+}

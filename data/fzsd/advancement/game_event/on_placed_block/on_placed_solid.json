@@ -1,0 +1,30 @@
+{
+    "parent": "fzsd:game_event/on_placed_block",
+    "criteria": {
+        "on_placed_solid": {
+            "trigger": "minecraft:placed_block",
+            "conditions": {
+                "location": {
+                    "type": "minecraft:all_of",
+                    "terms": [
+                        "fzsd:is_real_player",
+                        {
+                            "type": "minecraft:inverted",
+                            "term": {
+                                "type": "minecraft:location_check",
+                                "predicate": {
+                                    "block": {
+                                        "blocks": "#fzsd:placed_liquid_ignore"
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "fzsd:game_event/advancement/on_placed_block/on_placed_solid"
+    }
+}

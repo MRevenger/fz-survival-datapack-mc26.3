@@ -1,0 +1,22 @@
+{
+    "parent": "fzsd:game_event",
+    "criteria": {
+        "on_took_damage": {
+            "trigger": "minecraft:tick",
+            "conditions": {
+                "player": {
+                    "type": "minecraft:entity_scores",
+                    "entity": "this",
+                    "scores": {
+                        "fzsd.event.damage_taken": {
+                            "min": 10
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "fzsd:game_event/advancement/on_took_damage"
+    }
+}
